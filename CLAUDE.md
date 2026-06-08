@@ -10,6 +10,8 @@ Fill tables and build a loyal local following for **Pares** through appetite-fir
 
 Instagram: @[PARES_IG_HANDLE]
 
+**Address:** Clark Center, Bertaphil III, Clark Freeport Zone, Pampanga
+
 ---
 
 ## Voice & tone
@@ -24,11 +26,12 @@ Appetite-first. Warm. Community-forward. Never corporate, never pushy.
 ### Approved CTAs (from the 3-Day Framework)
 
 - "Come in for lunch today!"
-- "Come in today!"
-- "Bring the barkada"
+- "Come in today."
+- "Bring the barkada."
+- "Pack Grupo is ready — Pack Tatlo (3 persons), Pack Anim (6), Pack Siyam (9)."
 - "Friday Special — [SPECIAL OF THE WEEK]"
-- "Sold out at [TIME] — see you next [DAY]"
-- "[ADDRESS] · Open [HOURS]"
+- "Sold out at [TIME] — see you [DAY]."
+- "Clark Center, Bertaphil III, Clark Freeport Zone, Pampanga · Open [HOURS]"
 
 ### Banned phrases (never use)
 
@@ -50,6 +53,25 @@ Appetite-first. Warm. Community-forward. Never corporate, never pushy.
 - Describe the moment — "Tables are filling up. Friday is that kind of night."
 - Simple invite — "Come in today. [ADDRESS]."
 - FOMO through reality — "Sold out by 1 PM. Back tomorrow."
+
+---
+
+## Key product: Pack Grupo
+
+The flagship group offering — core to the barkada and Friday content angle.
+
+| Pack | Persons | Price | Savings |
+|------|---------|-------|---------|
+| Pack Tatlo | 3 | ₱799 | ₱53 off individual |
+| Pack Anim | 6 | ₱2,399 | ₱157 off individual |
+| Pack Siyam | 9 | ₱1,599 | ₱105 off individual |
+
+**Set A (Beef & Shrimp):** Sliced Beef · Stuffed Shrimp · Pancit (Bihon / Canton / Canton-Bihon) · Plain Rice
+**Other combos:** Set B (Beef & Lumpia) · Set C (Chicken & Beef)
+
+Mix-and-match Pancit allowed for 6-pax and 9-pax orders.
+
+Use Pack Grupo framing in Friday Gimik posts — "Bring the barkada / Pack Anim for 6 / Come tonight."
 
 ---
 

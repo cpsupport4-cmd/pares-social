@@ -7,7 +7,7 @@
     "video_overlay_rule": "No voice overs — silent footage with text overlay only",
     "address_in_caption": true,
     "$comment_address": "Every post must end with the restaurant address + hours. Include it at the bottom of the caption, after the main copy and CTA.",
-    "address_template": "[ADDRESS] · Open [HOURS]",
+    "address_template": "Clark Center, Bertaphil III, Clark Freeport Zone, Pampanga · Open [HOURS]",
     "account_handle_in_caption": false,
     "$comment_handle": "Handle is visible in IG UI. Don't add @mention to caption unless it's a collab post."
   },
@@ -33,10 +33,11 @@
     "Come in for lunch today!",
     "Come in today.",
     "Bring the barkada.",
+    "Pack Grupo is ready — Pack Tatlo (3 persons), Pack Anim (6), Pack Siyam (9).",
     "Tables are filling up. Come in now.",
     "Sold out by [TIME] — back tomorrow.",
     "Friday Special: [SPECIAL]. While it lasts.",
-    "See you at [ADDRESS]."
+    "Clark Center, Bertaphil III, Clark Freeport Zone, Pampanga."
   ],
 
   "pillars": {
@@ -61,14 +62,16 @@
       ]
     },
     "friday_gimik": {
-      "tone_notes": "FOMO + group energy. Friday night is the moment — tables are filling, the barkada is looking for a spot, the room is alive. Urgency without desperation. Use 'bring the barkada' framing. FOMO through reality (sold-out callouts, full-table photos) — not through manufactured scarcity. Max 2 lines. Always ends with address + closing time.",
+      "tone_notes": "FOMO + group energy. Friday night is the moment — tables are filling, the barkada is looking for a spot, the room is alive. Lead with Pack Grupo when relevant (Pack Tatlo for 3, Pack Anim for 6, Pack Siyam for 9). Urgency without desperation. FOMO through reality — not manufactured scarcity. Max 2 lines. Always ends with address + closing time.",
       "examples": [
         "Bring the barkada. Tables are filling up.",
+        "Pack Anim for 6. Pack Siyam for 9. Come tonight.",
         "Friday night. Full tables. Come before they're gone.",
-        "The barkada needs a plan. We've got a table.",
+        "The barkada needs a plan. Pack Grupo is ready.",
         "Sold out by 8 PM last Friday. Come early.",
         "Friday Special: [SPECIAL]. For tonight only.",
-        "This is where the barkada eats tonight."
+        "This is where the barkada eats tonight.",
+        "Pack Grupo para sa grupo. Clark Center, tonight."
       ]
     }
   },
@@ -80,9 +83,8 @@
       "#Pares",
       "#ParesPH",
       "#ParesLovers",
-      "#[LOCAL_AREA_TAG]"
+      "#ClarkPampanga"
     ],
-    "$comment_anchors": "Replace #[LOCAL_AREA_TAG] with the specific city/area hashtag (e.g. #QuezonCity, #MakatiEats, #BGCFood, #ClarkPampanga, etc.) after confirming the restaurant location.",
 
     "food_general": [
       "#PinoyFood",
@@ -99,15 +101,14 @@
     ],
 
     "local": [
-      "#[CITY]Eats",
-      "#[CITY]Food",
-      "#[CITY]Foodie",
+      "#ClarkFreeportZone",
+      "#ClarkPhilippines",
+      "#PampangaEats",
+      "#PampangaFood",
+      "#AngelesCity",
       "#EatLocalPH",
-      "#LocalEats",
-      "#PHFoodScene",
-      "#ManilaEats"
+      "#PHFoodScene"
     ],
-    "$comment_local": "Replace [CITY] placeholders with actual city/area after confirming restaurant location. Keep 2-3 hyper-local tags (e.g. #BGCEats, #QCFood) and 2-3 national tags (#PHFoodScene, #FilFoodLovers).",
 
     "by_pillar": {
       "monday_hunger": [

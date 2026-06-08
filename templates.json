@@ -1,15 +1,19 @@
 {
-  "$comment": "Slot config for Pares social media automation. Read by produce-post and daily-check skills. 3-day cadence: Mon 11AM / Wed 10:30AM / Fri 5PM. All slots use fresh-generate mode until a Canva master template is built (V2 task).",
+  "$comment": "Slot config for Pares social media automation. Read by produce-post and daily-check skills. 3-day cadence: Mon 11AM / Wed 10:30AM / Fri 5PM. All 3 slots use registered-master mode from 'Pares Social' (DAHL9ds5PnQ) — Page 1 → Mon, Page 2 → Wed, Page 3 → Fri.",
 
-  "operating_mode": "fresh-generate",
-  "operating_mode_notes": "All 3 slots call Canva generate-design with the brand kit + slot prompt. Once the team locks a preferred layout after early runs, convert the best-performing slot to registered-master. Track Canva design IDs in docs/ for the future master template.",
+  "operating_mode": "registered-master",
+  "operating_mode_notes": "All 3 slots duplicate a specific page of master design DAHL9ds5PnQ ('Pares Social'), swap the hero photo + overlay text, commit, and move to the Pares folder. Fresh-generate fallback prompts are included per slot in case the master editing transaction fails — surface the failure to the operator before falling back.",
 
   "canva": {
-    "brand_kit_id": "[PARES_CANVA_BRAND_KIT_ID]",
-    "$comment_brand_kit": "Create a Pares brand kit in Canva with brand colors, fonts, and logo. Update this field with the resolved brand_kit_id after creation. Find it via Canva MCP list-brand-kits.",
+    "brand_kit_id": "kAGdeHDeWjQ",
+    "$comment_brand_kit": "Unnamed brand kit in this Canva account — same kit used by the Alliance Cobrinha Clark project. Confirmed present via list-brand-kits (2026-06-08).",
+    "master_design_id": "DAHL9ds5PnQ",
+    "master_design_title": "Pares Social",
+    "master_design_edit_url": "https://www.canva.com/d/DulNCwnsKdcyFhK",
+    "$comment_master": "3-page design. Page 1 = Pack Grupo intro (Mon), Page 2 = Set A pricing detail (Wed), Page 3 = Location + CTA (Fri). Confirmed via get-design-content 2026-06-08.",
     "destination_folder_name": "Pares",
     "destination_folder_id": "[PARES_CANVA_FOLDER_ID]",
-    "$comment_folder": "Create a 'Pares' folder in Canva. Update this field with the folder_id after creation. Resolved once on first successful produce-post run."
+    "$comment_folder": "Create a 'Pares' folder in Canva. Update this field with the folder_id after creation. Required for move-item-to-folder in produce-post. Find via search-folders or create-folder MCP tool."
   },
 
   "drive": {
@@ -20,19 +24,18 @@
       "bts_kitchen": "BTS & Kitchen",
       "crowd_events": "Crowd & Events"
     },
-    "$comment_subfolders": "Create all 3 subfolders under the parent. Share each as 'Anyone with the link → Viewer'. Names must match exactly (case + spacing) — skills match by exact name."
+    "$comment_subfolders": "Create all 3 subfolders under the parent. Share each as 'Anyone with the link → Viewer'. Names must match exactly (case + spacing)."
   },
 
   "theme_signature": {
-    "$status": "initial — update after first successful produce-post run",
-    "$comment": "Document the visual aesthetic that Canva actually produces here. After 2-3 runs, Vinz will identify the preferred layout. Lock it in this section and update generation_prompts to reinforce it.",
-    "target_aesthetic": "Food-forward, appetite-first. Full-bleed food photography. Minimal text overlay. Colors from the food itself. Clean, warm, cravings-inducing.",
+    "$status": "resolved from master design DAHL9ds5PnQ (2026-06-08)",
+    "$comment": "Visual aesthetic observed from 'Pares Social' design. Pages use a menu/promo layout — produce-post swaps the hero photo and overlay text each run while preserving the master's layout, typography, and brand elements.",
+    "master_aesthetic": "Promo/menu style with rich food photography, bold sans-serif type, warm color palette. Pack Grupo focus — group portions for barkada dining.",
     "what_to_avoid": [
-      "Generic restaurant poster look (dark background, gold text, clipart food)",
-      "Cluttered overlays with too much text",
-      "Cold, clinical food photography angles",
-      "Logo-heavy designs — let the food lead",
-      "Generic motivational phrases unrelated to food"
+      "Cold, clinical food photography",
+      "Empty restaurant shots for Friday posts",
+      "Cheap-looking stock photo food imagery",
+      "Cluttered overlays — the master design already has structure, don't add more text elements"
     ]
   },
 
@@ -48,13 +51,28 @@
       "dimensions": "1080x1350",
       "drop_time_pht": "11:00",
       "goal": "Start-of-week appetite trigger. Catch people planning their first big meal of the week.",
-      "mode": "fresh-generate",
-      "generation_prompt": "Instagram food post, 1080x1350 (4:5 portrait). FULL-BLEED FOOD PHOTO covering the entire canvas — no borders, no frames. Hero photo: steaming pares bowl close-up, or a full combo plate (pares + garlic rice + soup) shot from slightly above. The steam and warmth must be visible. Colors should be rich and warm — deep brown broth, white rice, golden garlic. Text overlay BOTTOM or BOTTOM-RIGHT: stacked white uppercase sans-serif, 1-3 short lines. Approved overlay phrases: 'START THE WEEK RIGHT', 'MONDAY / PARES IS READY', 'HOT BOWL / GARLIC RICE / COME IN'. Address and hours go in the caption, NOT the design. NO clipart, NO decorative borders, NO cold lighting. Warm, appetite-triggering, cravings-first aesthetic.",
+      "mode": "registered-master",
+      "master_template": {
+        "design_id": "DAHL9ds5PnQ",
+        "design_title": "Pares Social",
+        "page_index": 1,
+        "purpose": "Pack Grupo intro layout — hero food photo with group-portion framing. Swap hero photo with freshest Food Shots asset. Replace overlay with Monday Hunger caption-library output.",
+        "default_overlay_notes": "Original page shows 'PACK GRUPO' intro with 3 combo options. Overlay is replaced fresh each run by caption-library (overlay mode). Monday tone: appetite trigger, 'Start the week right' anchor."
+      },
+      "produce_post_steps": [
+        "Duplicate page 1 of DAHL9ds5PnQ into a new working design (merge-designs).",
+        "Open editing transaction on the new design.",
+        "Identify hero photo fill (fills[0] image element) and main text overlay (widest richtext element).",
+        "Replace hero photo with newest Food Shots asset from Drive.",
+        "Replace overlay text via caption-library (mode: overlay, pillar: monday_hunger). Monday approved overlays: 'START THE WEEK RIGHT', 'HOT BOWL / COME IN TODAY', 'PARES / IS READY', 'MONDAY / PACK GRUPO'.",
+        "Commit editing transaction. Move to Pares Canva folder. Report 4 variants."
+      ],
+      "fresh_generate_fallback_prompt": "Instagram food post, 1080x1350 (4:5 portrait). FULL-BLEED FOOD PHOTO covering the entire canvas. Hero: steaming pares bowl close-up or combo plate (beef pares + garlic rice + soup). Rich warm colors — deep brown broth, white steam rising, golden garlic. Text overlay BOTTOM or BOTTOM-RIGHT: stacked white uppercase bold sans-serif, 1-3 short lines. Approved phrases: 'START THE WEEK RIGHT', 'MONDAY / PARES IS READY', 'HOT BOWL / GARLIC RICE / COME IN'. NO clipart, NO cold lighting. Warm, appetite-triggering aesthetic.",
       "caption_anchor": "Start the week right",
       "approved_ctas": [
         "Come in for lunch today!",
         "Come in today.",
-        "[ADDRESS] · Open [HOURS]"
+        "Clark Center, Bertaphil III, Clark Freeport Zone, Pampanga · Open [HOURS]"
       ]
     },
     {
@@ -69,15 +87,30 @@
       "dimensions": "1080x1350",
       "drop_time_pht": "10:30",
       "goal": "Midweek lunch push. Hit people right before they decide where to eat.",
-      "mode": "fresh-generate",
-      "generation_prompt": "Instagram food post, 1080x1350 (4:5 portrait). FULL-BLEED PHOTO covering the entire canvas. Two photo options depending on available asset: (A) CLOSE-UP FOOD SHOT: extreme close-up of pares bowl showing steam rising, rich broth color, meat texture — the kind of shot that makes you feel the heat through the screen. OR (B) BTS KITCHEN SHOT: authentic kitchen-prep moment — chopping meat, ladling broth, plating combo, hands at work. Real kitchen energy, not posed. Text overlay BOTTOM or BOTTOM-RIGHT: stacked white uppercase sans-serif, 1-2 short lines. For food shot: 'HOT / STEAMING / READY'. For BTS shot: 'MADE FRESH / EVERY DAY' or 'SEE HOW IT'S MADE / THEN COME EAT IT'. NO stock-photo vibes, NO generic restaurant poster look. Authentic and cravings-triggering.",
+      "mode": "registered-master",
+      "master_template": {
+        "design_id": "DAHL9ds5PnQ",
+        "design_title": "Pares Social",
+        "page_index": 2,
+        "purpose": "Set A detail layout — food + pricing breakdown structure. Swap hero photo with BTS/food-close-up asset. Replace overlay with Wednesday Cravings caption-library output.",
+        "default_overlay_notes": "Original page shows 'SET A BEEF & SHRIMP SET' with Pack Tatlo/Anim/Siyam pricing. Overlay replaced fresh each run. Wednesday tone: craving-forward, BTS authenticity, describe the food experience."
+      },
+      "produce_post_steps": [
+        "Duplicate page 2 of DAHL9ds5PnQ into a new working design (merge-designs).",
+        "Open editing transaction.",
+        "Prefer BTS & Kitchen Drive subfolder for asset; fall back to Food Shots if nothing new.",
+        "Replace hero photo fill with the Drive asset.",
+        "Replace main text overlay via caption-library (mode: overlay, pillar: wednesday_cravings). Wednesday approved overlays: 'HOT / STEAMING / READY', 'MADE FRESH / EVERY DAY', 'SEE HOW / IT'S MADE', 'MID-WEEK / CRAVING / SOLVED'.",
+        "Commit. Move to Pares folder. Report 4 variants. Surface which Drive subfolder was used."
+      ],
+      "fresh_generate_fallback_prompt": "Instagram food post, 1080x1350 (4:5 portrait). FULL-BLEED PHOTO. Two options: (A) extreme close-up of pares bowl showing steam, rich broth, meat texture; OR (B) authentic BTS kitchen shot — ladling broth, plating combo, prep hands at work. Text overlay BOTTOM-RIGHT: stacked white uppercase bold sans-serif, 1-2 short lines. For food: 'HOT / STEAMING / READY'. For BTS: 'MADE FRESH / EVERY DAY'. NO stock-photo vibes. Real kitchen energy.",
       "caption_anchor": "Midweek craving satisfied",
       "approved_ctas": [
         "Come in today!",
         "Come in for lunch today!",
-        "[ADDRESS] · Open [HOURS]"
+        "Clark Center, Bertaphil III, Clark Freeport Zone, Pampanga · Open [HOURS]"
       ],
-      "$comment_asset_logic": "Skill should prefer BTS & Kitchen subfolder for Drive asset pull. If no new asset found there, fall back to Food Shots. Surface which subfolder was used in the draft.json."
+      "$comment_asset_logic": "Skill prefers BTS & Kitchen subfolder. If nothing new there, fall back to Food Shots. Surface which subfolder was used in draft.json → drive_subfolder_used."
     },
     {
       "id": "03-fri-gimik",
@@ -89,17 +122,38 @@
       "format": "instagram_post_4_5",
       "dimensions": "1080x1350",
       "drop_time_pht": "17:00",
-      "goal": "Weekend crowd push. Capture groups choosing where to go tonight.",
-      "mode": "fresh-generate",
-      "generation_prompt": "Instagram restaurant post, 1080x1350 (4:5 portrait). FULL-BLEED PHOTO covering the entire canvas. Hero photo: full tables with groups of people eating together, staff at work in a packed restaurant, or a wide shot of the dining area buzzing with energy. The photo must communicate LIFE and FULLNESS — people, laughter, a room that's alive. Text overlay BOTTOM or BOTTOM-RIGHT: stacked white uppercase sans-serif, 1-3 short lines. Approved overlay phrases: 'BRING THE BARKADA', 'FRIDAY NIGHT / FULL TABLES', 'TABLES FILLING FAST / COME NOW', 'FRIDAY SPECIAL / [SPECIAL NAME]'. NO empty restaurant shots. NO posed food-only shots. Energy and crowd are the hero. FOMO is the goal — this room is the place to be tonight.",
+      "goal": "Weekend crowd push. Capture barkada groups choosing where to go tonight.",
+      "mode": "registered-master",
+      "master_template": {
+        "design_id": "DAHL9ds5PnQ",
+        "design_title": "Pares Social",
+        "page_index": 3,
+        "purpose": "Location + CTA layout — action-oriented page. Swap hero photo with crowd/energy asset. Replace overlay with Friday Gimik caption-library output (Pack Grupo barkada angle).",
+        "default_overlay_notes": "Original page shows Clark address + 'AVAILABLE NOW ON / order now!'. Overlay replaced fresh each run. Friday tone: FOMO, barkada, Pack Grupo callout (Pack Tatlo/Anim/Siyam)."
+      },
+      "produce_post_steps": [
+        "Duplicate page 3 of DAHL9ds5PnQ into a new working design (merge-designs).",
+        "Open editing transaction.",
+        "Replace hero photo fill with newest Crowd & Events asset — must show PEOPLE (full tables, barkada groups, staff in a packed restaurant). NOT an empty restaurant shot.",
+        "Replace main text overlay via caption-library (mode: overlay, pillar: friday_gimik). Friday approved overlays: 'BRING THE BARKADA', 'PACK ANIM / 6 PERSONS / COME TONIGHT', 'FRIDAY NIGHT / FULL TABLES', 'PACK GRUPO / PARA SA GRUPO'.",
+        "If brief.md has friday_special filled in, include it in the overlay.",
+        "Commit. Move to Pares folder. Report 4 variants."
+      ],
+      "fresh_generate_fallback_prompt": "Instagram restaurant post, 1080x1350 (4:5 portrait). FULL-BLEED PHOTO. Hero: full tables with barkada groups eating Pack Grupo together, or wide shot of packed dining area with staff at work. Photo must communicate ENERGY and FULLNESS. Text overlay BOTTOM or BOTTOM-RIGHT: stacked white uppercase bold sans-serif, 1-3 short lines. Approved phrases: 'BRING THE BARKADA', 'FRIDAY NIGHT / FULL TABLES', 'PACK GRUPO / PARA SA GRUPO', 'PACK ANIM / 6 PERSONS / COME NOW'. FOMO is the goal.",
       "caption_anchor": "Bring the barkada",
       "approved_ctas": [
-        "Bring the barkada",
+        "Bring the barkada.",
+        "Pack Grupo is ready — Pack Tatlo (3 persons), Pack Anim (6), Pack Siyam (9).",
         "Tables are filling up. Come in now.",
-        "Friday Special: [SPECIAL OF THE WEEK]",
-        "Sold out by [TIME] — see you [DAY]",
-        "[ADDRESS] · Closing at [TIME]"
-      ]
+        "Friday Special: [SPECIAL OF THE WEEK]. While it lasts.",
+        "Clark Center, Bertaphil III, Clark Freeport Zone, Pampanga · Closing at [TIME]"
+      ],
+      "pack_grupo_tiers": {
+        "pack_tatlo": { "persons": 3, "price": 799, "individual_price": 852, "savings": 53 },
+        "pack_anim": { "persons": 6, "price": 2399, "individual_price": 2556, "savings": 157 },
+        "pack_siyam": { "persons": 9, "price": 1599, "individual_price": 1704, "savings": 105 },
+        "$comment": "Set A (Beef & Shrimp) pricing from Pares Social design. Use in Friday captions and overlays for barkada FOMO. Pancit options: Bihon Guisado / Canton Guisado / Canton Bihon Guisado. Mix and match for 6-pax and 9-pax orders."
+      }
     }
   ]
 }
