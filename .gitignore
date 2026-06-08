@@ -1,0 +1,34 @@
+# Pares social media automation — .gitignore
+
+# Transient draft outputs (regenerable — do not track)
+content/*/01-mon-hunger/drafts/
+content/*/02-wed-cravings/drafts/
+content/*/03-fri-gimik/drafts/
+content/*/drafts/
+
+# Raw assets stay in Drive, not git
+content/*/raw/
+
+# Local Claude settings (session-specific)
+.claude/settings.local.json.bak
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Raw media (large files — live in Drive, not git)
+*.HEIC
+*.heic
+*.MOV
+*.mov
+*.mp4
+*.MP4
+*.psd
+*.PSD
+*.ai
+*.AI
+
+# Keep the approved/ folder tracked (audit trail per post-approve policy)
+!content/*/approved/
+!content/*/approved/**

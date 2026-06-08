@@ -1,0 +1,152 @@
+{
+  "$comment": "Caption + hashtag config for Pares caption-library skill. Pillar-keyed pools. Edit freely — skills re-read on every run. Update tone_notes and examples as the brand voice evolves.",
+
+  "voice": {
+    "max_lines": 2,
+    "tone": "appetite-first, warm, sensory, community-forward — never corporate, never salesy",
+    "video_overlay_rule": "No voice overs — silent footage with text overlay only",
+    "address_in_caption": true,
+    "$comment_address": "Every post must end with the restaurant address + hours. Include it at the bottom of the caption, after the main copy and CTA.",
+    "address_template": "[ADDRESS] · Open [HOURS]",
+    "account_handle_in_caption": false,
+    "$comment_handle": "Handle is visible in IG UI. Don't add @mention to caption unless it's a collab post."
+  },
+
+  "banned_phrases": [
+    "best in town",
+    "limited time",
+    "order now",
+    "DM to reserve",
+    "book now",
+    "book a table",
+    "don't miss out",
+    "click the link",
+    "must try",
+    "level up",
+    "sarap guaranteed",
+    "transform",
+    "life-changing",
+    "number one"
+  ],
+
+  "approved_ctas": [
+    "Come in for lunch today!",
+    "Come in today.",
+    "Bring the barkada.",
+    "Tables are filling up. Come in now.",
+    "Sold out by [TIME] — back tomorrow.",
+    "Friday Special: [SPECIAL]. While it lasts.",
+    "See you at [ADDRESS]."
+  ],
+
+  "pillars": {
+    "monday_hunger": {
+      "tone_notes": "Warm appetite trigger. Sensory and nostalgic — make the reader smell the broth. Short. The image does most of the work; the caption just confirms the craving. Max 2 lines. Always ends with address + hours.",
+      "examples": [
+        "Start the week right. Pares is ready.",
+        "Monday calls for a proper meal.",
+        "Hot bowl. Garlic rice. That's the Monday plan.",
+        "The week starts better with pares.",
+        "Still steaming. Come in for lunch today."
+      ]
+    },
+    "wednesday_cravings": {
+      "tone_notes": "Craving-forward. Mid-week energy — acknowledge the hump-day hunger. BTS posts lean into the 'see how it's made, then eat it' angle. Authentic, not over-produced. Max 2 lines. Always ends with address + hours.",
+      "examples": [
+        "Hot. Steaming. Right on time.",
+        "Mid-week craving? You know where to go.",
+        "See how it's made. Then come eat it.",
+        "Made fresh, every day. Come in today.",
+        "Wednesday means pares. You already know."
+      ]
+    },
+    "friday_gimik": {
+      "tone_notes": "FOMO + group energy. Friday night is the moment — tables are filling, the barkada is looking for a spot, the room is alive. Urgency without desperation. Use 'bring the barkada' framing. FOMO through reality (sold-out callouts, full-table photos) — not through manufactured scarcity. Max 2 lines. Always ends with address + closing time.",
+      "examples": [
+        "Bring the barkada. Tables are filling up.",
+        "Friday night. Full tables. Come before they're gone.",
+        "The barkada needs a plan. We've got a table.",
+        "Sold out by 8 PM last Friday. Come early.",
+        "Friday Special: [SPECIAL]. For tonight only.",
+        "This is where the barkada eats tonight."
+      ]
+    }
+  },
+
+  "hashtag_pool": {
+    "$comment": "12–15 hashtags per post. Always include all brand_anchors. Then add 8–11 from rotating pools weighted toward the slot's pillar. Avoid posting the exact same set two weeks in a row.",
+
+    "brand_anchors": [
+      "#Pares",
+      "#ParesPH",
+      "#ParesLovers",
+      "#[LOCAL_AREA_TAG]"
+    ],
+    "$comment_anchors": "Replace #[LOCAL_AREA_TAG] with the specific city/area hashtag (e.g. #QuezonCity, #MakatiEats, #BGCFood, #ClarkPampanga, etc.) after confirming the restaurant location.",
+
+    "food_general": [
+      "#PinoyFood",
+      "#FilipinoCuisine",
+      "#Kainan",
+      "#PinoyEats",
+      "#BeefPares",
+      "#LutongPinoy",
+      "#Ulam",
+      "#FoodPH",
+      "#PinoyFoodie",
+      "#Kain",
+      "#SarapNaMeal"
+    ],
+
+    "local": [
+      "#[CITY]Eats",
+      "#[CITY]Food",
+      "#[CITY]Foodie",
+      "#EatLocalPH",
+      "#LocalEats",
+      "#PHFoodScene",
+      "#ManilaEats"
+    ],
+    "$comment_local": "Replace [CITY] placeholders with actual city/area after confirming restaurant location. Keep 2-3 hyper-local tags (e.g. #BGCEats, #QCFood) and 2-3 national tags (#PHFoodScene, #FilFoodLovers).",
+
+    "by_pillar": {
+      "monday_hunger": [
+        "#MondayMeal",
+        "#MondayKain",
+        "#LunchGoals",
+        "#StartTheWeek",
+        "#MondayVibes",
+        "#HotBowl",
+        "#LunchTime"
+      ],
+      "wednesday_cravings": [
+        "#HumpDay",
+        "#WednesdayMeal",
+        "#MidWeekKain",
+        "#FoodPrep",
+        "#BTSFood",
+        "#KitchenLife",
+        "#FreshFood"
+      ],
+      "friday_gimik": [
+        "#FridayNight",
+        "#Barkada",
+        "#FridayGimik",
+        "#WeekendVibes",
+        "#TGIF",
+        "#BarkadaGoals",
+        "#FridayEats",
+        "#GimikNight"
+      ]
+    }
+  },
+
+  "rotation_strategy": {
+    "$comment": "Per ISO week, caption-library picks: (4 brand anchors, always) + (5 from food_general, rotated by week) + (2 from local, rotated by week) + (4 from by_pillar[slot.pillar], rotated by week). Total = 15. Modulo formula: start_index = (iso_week_number * 7) mod pool_length; wrap if needed.",
+    "target_total": 15,
+    "anchors_count": 4,
+    "food_general_count": 5,
+    "local_count": 2,
+    "pillar_count": 4
+  }
+}

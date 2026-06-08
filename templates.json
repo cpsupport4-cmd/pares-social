@@ -1,0 +1,105 @@
+{
+  "$comment": "Slot config for Pares social media automation. Read by produce-post and daily-check skills. 3-day cadence: Mon 11AM / Wed 10:30AM / Fri 5PM. All slots use fresh-generate mode until a Canva master template is built (V2 task).",
+
+  "operating_mode": "fresh-generate",
+  "operating_mode_notes": "All 3 slots call Canva generate-design with the brand kit + slot prompt. Once the team locks a preferred layout after early runs, convert the best-performing slot to registered-master. Track Canva design IDs in docs/ for the future master template.",
+
+  "canva": {
+    "brand_kit_id": "[PARES_CANVA_BRAND_KIT_ID]",
+    "$comment_brand_kit": "Create a Pares brand kit in Canva with brand colors, fonts, and logo. Update this field with the resolved brand_kit_id after creation. Find it via Canva MCP list-brand-kits.",
+    "destination_folder_name": "Pares",
+    "destination_folder_id": "[PARES_CANVA_FOLDER_ID]",
+    "$comment_folder": "Create a 'Pares' folder in Canva. Update this field with the folder_id after creation. Resolved once on first successful produce-post run."
+  },
+
+  "drive": {
+    "parent_folder_id": "[PARES_DRIVE_PARENT_FOLDER_ID]",
+    "$comment_parent": "Create a 'Pares Social' parent folder in Google Drive. Share as 'Anyone with the link → Viewer'. Update this field with the folder ID from the Drive URL.",
+    "subfolders": {
+      "food_shots": "Food Shots",
+      "bts_kitchen": "BTS & Kitchen",
+      "crowd_events": "Crowd & Events"
+    },
+    "$comment_subfolders": "Create all 3 subfolders under the parent. Share each as 'Anyone with the link → Viewer'. Names must match exactly (case + spacing) — skills match by exact name."
+  },
+
+  "theme_signature": {
+    "$status": "initial — update after first successful produce-post run",
+    "$comment": "Document the visual aesthetic that Canva actually produces here. After 2-3 runs, Vinz will identify the preferred layout. Lock it in this section and update generation_prompts to reinforce it.",
+    "target_aesthetic": "Food-forward, appetite-first. Full-bleed food photography. Minimal text overlay. Colors from the food itself. Clean, warm, cravings-inducing.",
+    "what_to_avoid": [
+      "Generic restaurant poster look (dark background, gold text, clipart food)",
+      "Cluttered overlays with too much text",
+      "Cold, clinical food photography angles",
+      "Logo-heavy designs — let the food lead",
+      "Generic motivational phrases unrelated to food"
+    ]
+  },
+
+  "slots": [
+    {
+      "id": "01-mon-hunger",
+      "day": "MON",
+      "name": "Monday Hunger",
+      "pillar": "monday_hunger",
+      "drive_subfolder": "Food Shots",
+      "prefers": "either",
+      "format": "instagram_post_4_5",
+      "dimensions": "1080x1350",
+      "drop_time_pht": "11:00",
+      "goal": "Start-of-week appetite trigger. Catch people planning their first big meal of the week.",
+      "mode": "fresh-generate",
+      "generation_prompt": "Instagram food post, 1080x1350 (4:5 portrait). FULL-BLEED FOOD PHOTO covering the entire canvas — no borders, no frames. Hero photo: steaming pares bowl close-up, or a full combo plate (pares + garlic rice + soup) shot from slightly above. The steam and warmth must be visible. Colors should be rich and warm — deep brown broth, white rice, golden garlic. Text overlay BOTTOM or BOTTOM-RIGHT: stacked white uppercase sans-serif, 1-3 short lines. Approved overlay phrases: 'START THE WEEK RIGHT', 'MONDAY / PARES IS READY', 'HOT BOWL / GARLIC RICE / COME IN'. Address and hours go in the caption, NOT the design. NO clipart, NO decorative borders, NO cold lighting. Warm, appetite-triggering, cravings-first aesthetic.",
+      "caption_anchor": "Start the week right",
+      "approved_ctas": [
+        "Come in for lunch today!",
+        "Come in today.",
+        "[ADDRESS] · Open [HOURS]"
+      ]
+    },
+    {
+      "id": "02-wed-cravings",
+      "day": "WED",
+      "name": "Cravings Wednesday",
+      "pillar": "wednesday_cravings",
+      "drive_subfolder": "BTS & Kitchen",
+      "drive_subfolder_secondary": "Food Shots",
+      "prefers": "either",
+      "format": "instagram_post_4_5",
+      "dimensions": "1080x1350",
+      "drop_time_pht": "10:30",
+      "goal": "Midweek lunch push. Hit people right before they decide where to eat.",
+      "mode": "fresh-generate",
+      "generation_prompt": "Instagram food post, 1080x1350 (4:5 portrait). FULL-BLEED PHOTO covering the entire canvas. Two photo options depending on available asset: (A) CLOSE-UP FOOD SHOT: extreme close-up of pares bowl showing steam rising, rich broth color, meat texture — the kind of shot that makes you feel the heat through the screen. OR (B) BTS KITCHEN SHOT: authentic kitchen-prep moment — chopping meat, ladling broth, plating combo, hands at work. Real kitchen energy, not posed. Text overlay BOTTOM or BOTTOM-RIGHT: stacked white uppercase sans-serif, 1-2 short lines. For food shot: 'HOT / STEAMING / READY'. For BTS shot: 'MADE FRESH / EVERY DAY' or 'SEE HOW IT'S MADE / THEN COME EAT IT'. NO stock-photo vibes, NO generic restaurant poster look. Authentic and cravings-triggering.",
+      "caption_anchor": "Midweek craving satisfied",
+      "approved_ctas": [
+        "Come in today!",
+        "Come in for lunch today!",
+        "[ADDRESS] · Open [HOURS]"
+      ],
+      "$comment_asset_logic": "Skill should prefer BTS & Kitchen subfolder for Drive asset pull. If no new asset found there, fall back to Food Shots. Surface which subfolder was used in the draft.json."
+    },
+    {
+      "id": "03-fri-gimik",
+      "day": "FRI",
+      "name": "Gimik Friday",
+      "pillar": "friday_gimik",
+      "drive_subfolder": "Crowd & Events",
+      "prefers": "either",
+      "format": "instagram_post_4_5",
+      "dimensions": "1080x1350",
+      "drop_time_pht": "17:00",
+      "goal": "Weekend crowd push. Capture groups choosing where to go tonight.",
+      "mode": "fresh-generate",
+      "generation_prompt": "Instagram restaurant post, 1080x1350 (4:5 portrait). FULL-BLEED PHOTO covering the entire canvas. Hero photo: full tables with groups of people eating together, staff at work in a packed restaurant, or a wide shot of the dining area buzzing with energy. The photo must communicate LIFE and FULLNESS — people, laughter, a room that's alive. Text overlay BOTTOM or BOTTOM-RIGHT: stacked white uppercase sans-serif, 1-3 short lines. Approved overlay phrases: 'BRING THE BARKADA', 'FRIDAY NIGHT / FULL TABLES', 'TABLES FILLING FAST / COME NOW', 'FRIDAY SPECIAL / [SPECIAL NAME]'. NO empty restaurant shots. NO posed food-only shots. Energy and crowd are the hero. FOMO is the goal — this room is the place to be tonight.",
+      "caption_anchor": "Bring the barkada",
+      "approved_ctas": [
+        "Bring the barkada",
+        "Tables are filling up. Come in now.",
+        "Friday Special: [SPECIAL OF THE WEEK]",
+        "Sold out by [TIME] — see you [DAY]",
+        "[ADDRESS] · Closing at [TIME]"
+      ]
+    }
+  ]
+}
